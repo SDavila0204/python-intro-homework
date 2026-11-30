@@ -6,14 +6,14 @@ API_URL = "https://api.restcountries.com/countries/v5"
 
 #gathers information for the countries from API data
 def countryInfo():
-
     api_key = os.environ.get("REST_COUNTRIES_API_KEY", "")
+
     headers = {}
     if api_key:
         headers["authorization"] = f"Bearer {api_key}"
 
     try:
-        response = requests.get(API_URL, timeout=10)
+        response = requests.get(API_URL, headers = headers, timeout=10)
         response.raise_for_status()
     except requests.exceptions.RequestException as error:
         print(f"Error. Details: {error}")

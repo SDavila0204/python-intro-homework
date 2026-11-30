@@ -9,8 +9,8 @@ if not API_KEY:
 
 url = "https://api.restcountries.com/countries/v5/region/Europe?response_fields=names.common,population"
 
-header = {"Authorization": f"Bearer {API_KEY}"}
-response = requests.get(url, header=header)
+headers = {"Authorization": f"Bearer {API_KEY}"}
+response = requests.get(url, headers=headers)
 
 if response.status_code == 200:
 	data = response.json()
