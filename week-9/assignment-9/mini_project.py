@@ -2,7 +2,7 @@ import sys
 import os
 import requests
 
-API_URL = "https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population"
+API_URL = "https://api.restcountries.com/countries/v5"
 
 #gathers information for the countries from API data
 def countryInfo():
