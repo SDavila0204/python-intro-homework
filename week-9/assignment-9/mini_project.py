@@ -2,30 +2,35 @@ import sys
 import os
 import requests
 
+#base url from rest countries
 API_URL = "https://api.restcountries.com/countries/v5"
 
 #gathers information for the countries from API data
 def countryInfo():
+    #checks key to make sure we can access the information from the API
     api_key = os.environ.get("REST_COUNTRIES_API_KEY", "")
 
     headers = {}
     if api_key:
         headers["authorization"] = f"Bearer {api_key}"
 
+    #makes a request to the API and handles any potential errors
     try:
         response = requests.get(API_URL, headers = headers, timeout=10)
         response.raise_for_status()
     except requests.exceptions.RequestException as error:
-        print(f"Error. Details: {error}")
+        print(f"Error!! Details: {error}")
         sys.exit(1)
 
+    #parses the JSON response and handles any potential errors
     try:
         data = response.json()
         objects = data.get("data", {}).get("objects", [])
     except ValueError:
-        print("Error. Json parsing through API failed.")
+        print("Error!! Json parsing through API failed.")
         sys.exit(1)
 
+    #processes data and extracts information for each country
     countries = []
     for item in objects:
         # Extract name safely
@@ -48,9 +53,9 @@ def countryInfo():
             "region": region,
             "population": population
         })
-
     return countries
 
+#searches for countries by name and displays the results
 def search_by_name(countries):
     term = input("Search: ").strip().lower()
     matches = [c for c in countries if term in c["name"].lower()]
@@ -64,10 +69,12 @@ def search_by_name(countries):
         print(f"{c['name']} — Capital: {c['capital']} | Region: {c['region']} | Population: {pop_formatted}")
     print()
 
+#filters countries by region and displays results sorted by population
 def filter_by_region(countries):
     region_input = input("Please enter region name: ").strip().lower()
     matches = [c for c in countries if c["region"].lower() == region_input]
 
+    # If no matches are found, this informs the user
     if not matches:
         print(f"No countries found in region '{region_input}'.\n")
         return
@@ -80,6 +87,7 @@ def filter_by_region(countries):
         print(f"{c['name']} — Capital: {c['capital']} | Region: {c['region']} | Population: {pop_formatted}")
     print()
 
+#main function to run the program
 def main():
     print("Fetching country data from API...")
     countries = countryInfo()
