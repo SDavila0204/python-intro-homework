@@ -3,7 +3,9 @@ import requests
 
 API_URL = "https://api.restcountries.com/ip/v1"
 
-def IPGeolocation(ip_address: str = "") -> dict:
+#str hints at string and = "" means default value is empty string
+#-> dict tells us that the function will return a dictionary
+def IPGeolocation(ip_address: str = "") -> dict | None:
     api_key = os.environ.get("REST_COUNTRIES_API_KEY")
     headers = {"Authorization": f"Bearer {api_key}"}
 
@@ -13,21 +15,24 @@ def IPGeolocation(ip_address: str = "") -> dict:
 
     #try/except block to handle errors (add more later)
     try:
+        #request made without the extra params dictionary
         response = requests.get(url, headers=headers)
         response.raise_for_status()
         data = response.json()
-    except requests.exceptions.RequestException as e:
-        print(f"Error: {e}")
-        return {}
-    except requests.exceptions.JSONDecodeError:
-        print("Error: Unable to decode JSON response.")
-        return {}
-    except requests.exceptions.ConnectionError:
-        print("Error: Connection error occurred.")
-        return {}
-    except requests.exceptions.Timeout:
-        print("Error: Request timed out.")
-        return {}
+        return data
+    except requests.exceptions.RequestException as a:
+        print(f"Error: {a}")
+
+    except requests.exceptions.JSONDecodeError as b:
+        print(f"Error: {b}")
+
+    except requests.exceptions.ConnectionError as c:
+        print(f"Error: {c}")
+  
+    except requests.exceptions.Timeout as d:
+        print(f"Error: {d}")
+
+    return None
 
 #parse through IP data
 #look at comments above for explanation of function signature
