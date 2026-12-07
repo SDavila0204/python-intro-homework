@@ -20,18 +20,14 @@ def IPGeolocation(ip_address: str = "") -> dict | None:
         response.raise_for_status()
         data = response.json()
         return data
-    except requests.exceptions.RequestException as a:
-        print(f"Error: {a}")
-
     except requests.exceptions.JSONDecodeError as b:
         print(f"Error: {b}")
-
     except requests.exceptions.ConnectionError as c:
         print(f"Error: {c}")
-  
     except requests.exceptions.Timeout as d:
         print(f"Error: {d}")
-
+    except requests.exceptions.RequestException as a:
+            print(f"Error: {a}")
     return None
 
 #parse through IP data
