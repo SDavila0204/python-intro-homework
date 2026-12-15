@@ -1,6 +1,4 @@
-project title: 
-
-Final Project CTD 
+project title: Final Project CTD 
 
 API used: Rest Countries IP API
 
@@ -23,3 +21,10 @@ map to each country (using "Unknown" if missing). It builds a 9x5 inch matplotli
 vertical bar chart with "Country" on the x-axis, "Number of IP Addresses" on the y-axis, and integer 
 y-axis ticks. Finally, it calls plt.tight_layout() to prevent clipped 
 labels and exports the figure at 300 DPI to ip_country_distribution.png before closing the figure to free memory.
+I chose the bar chart because it was the one that made the most sense when it came to the information
+presented. It showed the country of the IP with the number of IP addresses from that location.
+
+Demo link (youtube link to unlisted video):
+
+https://youtu.be/1O389fUH1yI?si=w4SeTaOiEaMD38Cm
+

@@ -7,3 +7,4 @@ pycryptodomex==3.23.0
 requests==2.34.2
 urllib3==2.5.0
 websockets==15.0.1
+matplotlib==3.11.2

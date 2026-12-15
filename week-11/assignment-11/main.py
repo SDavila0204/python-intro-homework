@@ -140,7 +140,7 @@ def plot_ip_countries(records: list[dict], output_file: str = "ip_country_distri
 
     # create a bar chart using matplotlib
     plt.figure(figsize=(9, 5))
-    plt.bar(countries, counts, color="steelblue")
+    plt.bar(countries, counts, color="blue")
 
     plt.title("IP Geolocation Count by Country")
     plt.xlabel("Country")
@@ -156,14 +156,14 @@ def plot_ip_countries(records: list[dict], output_file: str = "ip_country_distri
 
 # main function to run the program
 def main():
-    records: list[dict] = []  # ADDED: stores all parsed lookup results during the session
+    records: list[dict] = []  #stores all parsed lookup results during the session
 
     while True:
         # display menu
         print("\n ✮ ⋆ ˚｡𖦹 ⋆｡°✩ REST Countries IP Geolocation Tool ✮ ⋆ ˚｡𖦹 ⋆｡°✩")
         print("1. Look up a specific IP address: ")
-        print("2. Generate country chart now")  # ADDED: lets you plot mid-session
-        print("3. Exit (and generate country chart)")  # CHANGED: updated exit option
+        print("2. Generate country chart now")  
+        print("3. Exit (and generate country chart)")
 
         choice = input("\nSelect an option (1, 2, or 3): ").strip()
 
@@ -179,14 +179,12 @@ def main():
             raw_data = IPGeolocation(target_ip)
             if raw_data is not None:
                 parsed = parsingIPData(raw_data)
-                records.append(parsed)  # ADDED: save parsed result to session history
+                records.append(parsed)
                 displayGeolocationInfo(parsed)
 
-        # ADDED: option to generate the chart at any time
         elif choice == "2":
             plot_ip_countries(records)
 
-        # CHANGED: generate chart before exiting if any lookups were made
         elif choice == "3":
             if records:
                 plot_ip_countries(records)
